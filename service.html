@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service-Matrix · Rapport Mobile</title>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="app-build-version" content="2026-12-18-1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="service.css?v=2026-12-18-1" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script defer src="service.js?v=2026-12-18-1"></script>
+  </head>
+  <body>
+    <main class="service-shell">
+      <a class="back-link" href="./index.html" aria-label="Zurück zur Zeiterfassung">
+        <span data-lucide="arrow-left" aria-hidden="true"></span>
+        <span>Zeiterfassung</span>
+      </a>
+
+      <p id="accessStatus" role="status">Zugang wird geprüft …</p>
+      <section hidden id="serviceView" class="service-card" aria-labelledby="serviceTitle">
+        <div class="service-heading">
+          <span class="service-icon" data-lucide="table-2" aria-hidden="true"></span>
+          <div>
+            <p class="section-label">Service</p>
+            <h1 id="serviceTitle">Rapport-Matrix</h1>
+          </div>
+        </div>
+
+        <div class="matrix-toolbar" aria-label="Wochenauswahl">
+          <button class="week-btn icon-only" id="prevWeekBtn" type="button" aria-label="Vorherige Woche" title="Vorherige Woche">
+            <span data-lucide="chevron-left" aria-hidden="true"></span>
+          </button>
+          <div class="week-summary">
+            <span id="weekLabel">KW wird geladen …</span>
+            <small id="serviceStatus" role="status" data-type="neutral">Rapporte werden geladen …</small>
+          </div>
+          <button class="week-btn icon-only" id="nextWeekBtn" type="button" aria-label="Nächste Woche" title="Nächste Woche">
+            <span data-lucide="chevron-right" aria-hidden="true"></span>
+          </button>
+          <button class="week-btn week-btn-secondary icon-only" id="currentWeekBtn" type="button" aria-label="Aktuelle Woche anzeigen" title="Aktuelle Woche anzeigen"><span data-lucide="calendar-days" aria-hidden="true"></span></button>
+          <button class="week-btn icon-only" id="copyWeekBtn" type="button" aria-label="Woche kopieren" title="Woche kopieren"><span data-lucide="copy" aria-hidden="true"></span></button>
+        </div>
+
+        <section class="matrix-section" aria-labelledby="normalReportsTitle">
+          <div class="matrix-section-heading">
+            <h2 id="normalReportsTitle">Rapport</h2>
+            <button class="add-row-btn icon-only" id="addReportRowBtn" type="button" aria-label="Rapport hinzufügen" title="Rapport hinzufügen"><span data-lucide="plus" aria-hidden="true"></span></button>
+          </div>
+
+          <div class="matrix-wrap" role="region" aria-label="Rapport-Matrix" tabindex="0">
+            <table class="report-matrix">
+            <thead>
+              <tr>
+                <th scope="col">Projekt / Kom. Nr.</th>
+                <th scope="col">MO</th>
+                <th scope="col">DI</th>
+                <th scope="col">MI</th>
+                <th scope="col">DO</th>
+                <th scope="col">FR</th>
+                <th scope="col">SA</th>
+                <th scope="col">SO</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+            </table>
+            <p class="empty-state" id="reportEmpty" hidden>Für diese Woche sind keine Rapporte vorhanden.</p>
+          </div>
+        </section>
+
+        <section class="matrix-section" aria-labelledby="absenceReportsTitle">
+          <div class="matrix-section-heading">
+            <h2 id="absenceReportsTitle">Absenzen</h2>
+            <button class="add-row-btn icon-only" id="addAbsenceRowBtn" type="button" aria-label="Absenz hinzufügen" title="Absenz hinzufügen"><span data-lucide="plus" aria-hidden="true"></span></button>
+          </div>
+
+          <div class="matrix-wrap" role="region" aria-label="Absenz-Matrix" tabindex="0">
+            <table class="report-matrix absence-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">Absenztyp</th>
+                  <th scope="col">MO</th>
+                  <th scope="col">DI</th>
+                  <th scope="col">MI</th>
+                  <th scope="col">DO</th>
+                  <th scope="col">FR</th>
+                  <th scope="col">SA</th>
+                  <th scope="col">SO</th>
+                  <th scope="col">Total</th>
+                </tr>
+              </thead>
+              <tbody id="absenceTableBody"></tbody>
+            </table>
+            <p class="empty-state" id="absenceEmpty" hidden>Für diese Woche sind keine Absenzen vorhanden.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="matrix-dialog" id="matrixEntryDialog" aria-labelledby="matrixDialogTitle">
+      <form class="matrix-dialog-card" id="matrixEntryForm" method="dialog">
+        <div class="matrix-dialog-head">
+          <div>
+            <p class="section-label" id="matrixDialogEyebrow">Rapport erfassen</p>
+            <h2 id="matrixDialogTitle">Eintrag hinzufügen</h2>
+          </div>
+          <button class="matrix-dialog-close" id="matrixDialogCancelIcon" type="button" aria-label="Popup schliessen">×</button>
+        </div>
+
+        <div class="matrix-dialog-grid" id="matrixReportFields">
+          <label class="matrix-dialog-field matrix-saved-commission-field" for="matrixSavedCommissionSelect">
+            <span>Gespeicherte Kommission</span>
+            <select id="matrixSavedCommissionSelect" autocomplete="off">
+              <option value="">— Kommission auswählen —</option>
+            </select>
+          </label>
+          <label class="matrix-dialog-field" for="matrixCommissionInput">
+            <span>Kommissionsnummer</span>
+            <input id="matrixCommissionInput" type="text" autocomplete="off" placeholder="z. B. AB12CD34" maxlength="8" pattern="[A-Za-z0-9]{8}" title="Genau 8 Buchstaben oder Zahlen" />
+          </label>
+          <label class="matrix-dialog-field" for="matrixProjectInput">
+            <span>Projektname</span>
+            <input id="matrixProjectInput" type="text" autocomplete="off" placeholder="z. B. Neubau Musterstrasse" />
+          </label>
+        </div>
+
+        <label class="matrix-dialog-field" hidden id="matrixNoteField">
+          <span>Bemerkung für alle erfassten Tage</span>
+          <input id="matrixNote" type="text" />
+        </label>
+        <div class="matrix-weekday-editor" aria-labelledby="matrixWeekdayTitle">
+          <div>
+            <h3 id="matrixWeekdayTitle">Wochentage</h3>
+            <p>Stunden pro Tag erfassen. Leer oder 0 wird nicht gespeichert.</p>
+          </div>
+          <div class="matrix-weekday-grid" id="matrixWeekdayInputs"></div>
+        </div>
+
+        <p class="matrix-dialog-error" id="matrixDialogError" role="alert" hidden></p>
+
+        <div class="matrix-dialog-actions">
+          <button class="week-btn icon-only" id="matrixDialogCancelBtn" type="button" aria-label="Abbrechen" title="Abbrechen"><span data-lucide="x" aria-hidden="true"></span></button>
+          <button class="add-row-btn icon-only" type="submit" aria-label="Speichern" title="Speichern"><span data-lucide="save" aria-hidden="true"></span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="matrix-dialog" id="matrixAbsenceDialog" aria-labelledby="matrixAbsenceDialogTitle">
+      <form class="matrix-dialog-card" id="matrixAbsenceForm" method="dialog">
+        <div class="matrix-dialog-head">
+          <div>
+            <p class="section-label" id="matrixAbsenceDialogEyebrow">Absenz erfassen</p>
+            <h2 id="matrixAbsenceDialogTitle">Absenz hinzufügen</h2>
+          </div>
+          <button class="matrix-dialog-close" id="matrixAbsenceDialogCancelIcon" type="button" aria-label="Popup schliessen">×</button>
+        </div>
+
+        <label class="matrix-dialog-field" id="matrixAbsenceTypeField" for="matrixAbsenceTypeInput">
+          <span>Absenztyp</span>
+          <select id="matrixAbsenceTypeInput" required>
+            <option value="" disabled selected>Absenz auswählen</option>
+            <option value="1">Ferien</option>
+            <option value="2">Krankheit</option>
+            <option value="3">Militär</option>
+            <option value="4">Unfall</option>
+            <option value="5">Feiertag</option>
+            <option value="6">ÜK</option>
+            <option value="7">Berufsschule</option>
+          </select>
+        </label>
+
+        <div class="matrix-weekday-editor" aria-labelledby="matrixAbsenceWeekdayTitle">
+          <div>
+            <h3 id="matrixAbsenceWeekdayTitle">Wochentage</h3>
+            <p>Stunden pro Tag erfassen. Leer oder 0 wird nicht gespeichert.</p>
+          </div>
+          <div class="matrix-weekday-grid" id="matrixAbsenceWeekdayInputs"></div>
+        </div>
+
+        <p class="matrix-dialog-error" id="matrixAbsenceDialogError" role="alert" hidden></p>
+
+        <div class="matrix-dialog-actions">
+          <button class="week-btn icon-only" id="matrixAbsenceDialogCancelBtn" type="button" aria-label="Abbrechen" title="Abbrechen"><span data-lucide="x" aria-hidden="true"></span></button>
+          <button class="add-row-btn icon-only" type="submit" aria-label="Speichern" title="Speichern"><span data-lucide="save" aria-hidden="true"></span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="matrix-dialog matrix-copy-dialog" id="matrixCopyWeekDialog" aria-labelledby="matrixCopyWeekDialogTitle">
+      <form class="matrix-dialog-card" id="matrixCopyWeekForm" method="dialog">
+        <div class="matrix-dialog-head">
+          <div>
+            <p class="section-label">Rapporte kopieren</p>
+            <h2 id="matrixCopyWeekDialogTitle">Woche auswählen</h2>
+          </div>
+          <button class="matrix-dialog-close" id="matrixCopyWeekCancelIcon" type="button" aria-label="Popup schliessen">×</button>
+        </div>
+
+        <label class="matrix-dialog-field" for="matrixCopyWeekInput">
+          <span>Ziel-Kalenderwoche</span>
+          <input id="matrixCopyWeekInput" type="week" placeholder="2026-W42" required />
+        </label>
+        <label class="matrix-dialog-field" hidden id="copyNoteField">
+          <span>Bemerkung für kopierte Kommissionen mit K</span>
+          <input id="copyNote" type="text" />
+        </label>
+        <p class="copy-week-hint" id="matrixCopyWeekHint">Nur Projektstunden in eine leere Woche kopieren. Absenzen, Belege und Spesen bleiben in der ursprünglichen Woche.</p>
+        <p class="matrix-dialog-error" id="matrixCopyWeekDialogError" role="alert" hidden></p>
+
+        <div class="matrix-dialog-actions">
+          <button class="week-btn icon-only" id="matrixCopyWeekCancelBtn" type="button" aria-label="Abbrechen" title="Abbrechen"><span data-lucide="x" aria-hidden="true"></span></button>
+          <button class="add-row-btn icon-only" type="submit" aria-label="Kopieren" title="Kopieren"><span data-lucide="copy" aria-hidden="true"></span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="matrix-dialog matrix-day-dialog" id="matrixDayDialog" aria-labelledby="matrixDayDialogTitle">
+      <form class="matrix-dialog-card" id="matrixDayForm" method="dialog">
+        <div class="matrix-dialog-head">
+          <div>
+            <p class="section-label" id="matrixDayDialogEyebrow">Tag bearbeiten</p>
+            <h2 id="matrixDayDialogTitle">Zeit rapportieren</h2>
+          </div>
+          <button class="matrix-dialog-close" id="matrixDayDialogCancelIcon" type="button" aria-label="Popup schliessen">×</button>
+        </div>
+
+        <label class="matrix-dialog-field" for="matrixDayHoursInput">
+          <span>Zeit in Stunden</span>
+          <input id="matrixDayHoursInput" required type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 8" />
+        </label>
+
+        <label class="matrix-dialog-field" hidden id="matrixDayNoteField">
+          <span>Bemerkung zur Kommission</span>
+          <input id="matrixDayNote" type="text" />
+        </label>
+        <p class="matrix-dialog-error" id="matrixDayDialogError" role="alert" hidden></p>
+
+        <div class="matrix-dialog-actions matrix-day-dialog-actions">
+          <button class="week-btn icon-only" id="matrixDayDialogCancelBtn" type="button" aria-label="Abbrechen" title="Abbrechen"><span data-lucide="x" aria-hidden="true"></span></button>
+          <button class="add-row-btn icon-only" type="submit" aria-label="Speichern" title="Speichern"><span data-lucide="save" aria-hidden="true"></span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="service-loading-overlay" id="serviceLoadingOverlay" role="status" aria-live="polite" aria-hidden="true" hidden>
+      <div class="service-loading-card">
+        <span class="service-loading-spinner" aria-hidden="true"></span>
+        <p id="serviceLoadingText">Rapporte werden kopiert …</p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -2,6 +2,12 @@
 
 Mobile Web-App für Wochenrapporte von Monteuren mit Supabase Auth, Datenhaltung und Datei-Uploads.
 
+## Service-Matrix
+
+Im Menü öffnen Mitarbeitende mit der Profilrolle `Service` die [Service-Matrix](service.html). Die Seite prüft die Rolle im angemeldeten Profil. Temporäre Zugänge haben keinen Zugriff. Die Zugriffsregeln in Supabase für die normale Zeiterfassung bleiben unverändert.
+
+Mit **+** bei Rapport oder Absenzen mehrere Tage erfassen. Ein Antippen der Tageszelle öffnet die Stunden. Kontrollierte Einträge sind gesperrt. Mehrere Buchungen in einer Zelle und Einträge mit Zeitdetails bleiben in der Matrix schreibgeschützt. Die Wochenkopie übernimmt Arbeitsstunden in eine freie Zielwoche. Die Matrix enthält keine Löschfunktion.
+
 ## Dateien
 
 - `index.html` – UI-Struktur der mobilen App mit Login/Registrierung, Wochenrapport und Ferien-/Absenzanträgen.
@@ -15,9 +21,9 @@ Mobile Web-App für Wochenrapporte von Monteuren mit Supabase Auth, Datenhaltung
 
 ## Neue Version für Hostinger hochladen
 
-Aktuelle App-Version: `2026-10-12-1`
+Aktuelle App-Version: `2026-12-18-1`
 
-Beim Upload die App-Dateien aus dem Ordner `Mobileansicht` nach `public_html` hochladen und vorhandene Dateien überschreiben. Wichtig sind `index.html`, `sw.js`, `script.js`, **`temporary-access.js` (neu)**, `style.css`, `manifest.webmanifest`, `supabase-config.json`, `surcharge-rules.json` und `.htaccess`.
+Beim Upload die App-Dateien aus dem Ordner `Mobileansicht` nach `public_html` hochladen und vorhandene Dateien überschreiben. Wichtig sind `index.html`, `sw.js`, `script.js`, `temporary-access.js`, `service.html`, `service.js`, `service.css`, `style.css`, `manifest.webmanifest`, `supabase-config.json`, `surcharge-rules.json` und `.htaccess`.
 
 Damit keine alten Seiten geladen werden, muss `.htaccess` wirklich in `public_html` liegen und auf Hostinger als Punktdatei sichtbar/hochgeladen sein. Die Datei setzt `no-store`-Header; zusätzlich tragen `index.html` und `sw.js` die aktuelle Versionsnummer, damit Browser, PWA und Service Worker die neue Version erzwingen.
 

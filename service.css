@@ -1,0 +1,553 @@
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f6f6f6;
+  --card: #ffffff;
+  --line: rgba(0, 0, 0, 0.1);
+  --text: #111111;
+  --muted: #5f5f5f;
+  --accent: #d71920;
+  --accent-soft: rgba(215, 25, 32, 0.08);
+  --success: #087f5b;
+  --danger: #c92a2a;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+  --radius-xl: 26px;
+  --radius-md: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top right, rgba(215, 25, 32, 0.09), transparent 28%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+}
+
+.service-shell {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 18px 14px 110px;
+  display: grid;
+  gap: 14px;
+}
+
+.back-link,
+.week-btn {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.back-link { width: fit-content; }
+
+button.week-btn { cursor: pointer; }
+
+.back-link svg,
+.week-btn svg { width: 18px; height: 18px; }
+
+.week-btn-secondary {
+  background: var(--text);
+  color: #fff;
+}
+
+.service-card {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 22px;
+}
+
+.service-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.service-icon {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  color: var(--accent);
+}
+
+.section-label {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.06em;
+}
+
+.service-description {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.matrix-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fafafa;
+}
+
+.week-summary {
+  flex: 1 1 260px;
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.week-summary small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.week-summary small[data-type='success'] { color: var(--success); }
+.week-summary small[data-type='danger'] { color: var(--danger); }
+
+
+.matrix-section {
+  display: grid;
+  gap: 12px;
+}
+
+.matrix-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.matrix-section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  letter-spacing: -0.03em;
+}
+
+.matrix-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.absence-matrix tbody th {
+  color: var(--accent);
+}
+
+.matrix-wrap {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.report-matrix {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.report-matrix th,
+.report-matrix td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.report-matrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #111;
+  color: #fff;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.report-matrix tbody th {
+  max-width: 260px;
+  font-weight: 800;
+}
+
+.commission-cell {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.total-cell {
+  min-width: 76px;
+  text-align: center;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.total-cell {
+  color: var(--success);
+}
+
+.report-matrix tbody tr:last-child th,
+.report-matrix tbody tr:last-child td { border-bottom: 0; }
+
+.empty-state {
+  margin: 0;
+  padding: 22px;
+  color: var(--muted);
+  font-weight: 800;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .service-heading { align-items: flex-start; }
+  .matrix-toolbar { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; }
+  .week-summary { grid-column: 1 / -1; order: -1; }
+
+}
+
+.add-row-btn {
+  width: fit-content;
+  min-height: 40px;
+  margin-top: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(215, 25, 32, 0.18);
+}
+
+.add-row-btn svg { width: 18px; height: 18px; }
+
+.icon-only {
+  width: 44px;
+  min-width: 44px;
+  padding-inline: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.icon-only svg {
+  width: 18px;
+  height: 18px;
+}
+
+.add-row-btn.icon-only {
+  width: 40px;
+  min-width: 40px;
+}
+
+.matrix-cell-btn {
+  width: 100%;
+  min-height: 44px;
+  border: 1px dashed rgba(15, 23, 42, 0.22);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.matrix-cell-btn.has-hours {
+  border-style: solid;
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.matrix-cell-btn:hover,
+.matrix-cell-btn:focus-visible {
+  outline: 2px solid rgba(215, 25, 32, 0.28);
+  outline-offset: 2px;
+}
+
+.matrix-dialog {
+  width: min(94vw, 680px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: transparent;
+  color: var(--text);
+}
+
+.matrix-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.matrix-dialog-card {
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: #fff;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 18px;
+}
+
+.matrix-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.matrix-dialog-head h2,
+.matrix-weekday-editor h3 {
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.matrix-dialog-close {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.matrix-dialog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.matrix-dialog-field {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.matrix-saved-commission-field {
+  grid-column: 1 / -1;
+}
+
+.matrix-dialog-field input,
+.matrix-dialog-field select,
+.matrix-day-hours-input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--text);
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 800;
+}
+
+.matrix-dialog-field input:focus,
+.matrix-dialog-field select:focus,
+.matrix-day-hours-input:focus {
+  outline: 2px solid rgba(215, 25, 32, 0.24);
+  border-color: rgba(215, 25, 32, 0.42);
+}
+
+.matrix-weekday-editor {
+  display: grid;
+  gap: 12px;
+}
+
+.matrix-weekday-editor p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.matrix-weekday-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.matrix-day-field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.matrix-dialog-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(201, 42, 42, 0.09);
+  color: var(--danger);
+  font-weight: 800;
+}
+
+.matrix-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.matrix-day-dialog {
+  width: min(94vw, 440px);
+}
+
+.matrix-day-dialog-actions {
+  align-items: center;
+}
+
+.copy-week-hint {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.service-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(8px);
+}
+
+.service-loading-overlay[hidden] {
+  display: none;
+}
+
+.service-loading-card {
+  width: min(92vw, 360px);
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow);
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.service-loading-card p {
+  margin: 0;
+  color: var(--text);
+  font-weight: 900;
+}
+
+.service-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid rgba(215, 25, 32, 0.16);
+  border-top-color: var(--accent);
+  border-radius: 999px;
+  animation: service-loading-spin 0.8s linear infinite;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+@keyframes service-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+[hidden] { display: none !important; }
+.service-shell, .service-card, .matrix-section, .matrix-dialog-card { grid-template-columns: minmax(0, 1fr); }
+.service-card, .matrix-section, .matrix-wrap, .matrix-day-field, .matrix-dialog-field, .matrix-dialog-field select { min-width: 0; }
+.service-shell { padding-bottom: max(36px, env(safe-area-inset-bottom)); }
+#accessStatus { line-height: 1.5; }
+button, input, select { font-family: inherit; }
+button:disabled { cursor: default; opacity: 0.5; }
+.matrix-dialog-close { flex: none; }
+.matrix-dialog-head h2, .week-summary, .report-matrix tbody th { overflow-wrap: anywhere; }
+.matrix-day-hours-input { font-size: 1rem; padding: 0 6px; text-align: center; }
+.matrix-dialog-field input, .matrix-dialog-field select { font-size: 1rem; }
+.report-matrix th:first-child {
+  padding-inline: 14px;
+  position: sticky;
+  left: 0;
+  min-width: 135px;
+  max-width: 215px;
+  z-index: 2;
+}
+.report-matrix tbody th { background: white; }
+.report-matrix td:not(.total-cell) { min-width: 75px; }
+.report-matrix thead th:not(:first-child), .report-matrix .total-cell { text-align: center; }
+.commission-cell { display: block; font-size: .8rem; margin-top: 4px; }
+.matrix-cell-btn[aria-disabled="true"] { color: var(--muted); background: var(--bg-soft); cursor: help; }
+.matrix-cell-btn { white-space: nowrap; font-size: .9rem; }
+.matrix-cell-btn .day-label { display: none; }
+@media (max-width: 780px) {
+  .service-shell { padding: 12px 8px 36px; }
+  .service-card { padding: 16px 10px; gap: 18px; }
+  .service-heading { gap: 10px; align-items: center; }
+  .service-icon { width: 36px; height: 36px; }
+  h1 { font-size: clamp(1.45rem, 7vw, 2rem); }
+  .week-summary { font-size: .9rem; gap: 6px; }
+  .matrix-dialog-grid { grid-template-columns: minmax(0, 1fr); }
+  .matrix-weekday-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+  .matrix-wrap { border: 0; }
+  .report-matrix, .report-matrix tbody { display: block; min-width: 0; }
+  .report-matrix thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .report-matrix tbody tr {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    row-gap: 10px;
+    padding: 10px 3px 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .report-matrix tbody tr + tr { margin-top: 10px; }
+  .report-matrix tbody th:first-child { grid-column: 1 / 6; position: static; min-width: 0; max-width: none; padding: 0 6px; }
+  .report-matrix .total-cell { grid-row: 1; grid-column: 6 / 8; align-self: center; min-width: 0; text-align: right; padding-right: 6px; }
+  .report-matrix td:not(.total-cell), .report-matrix td, .report-matrix tbody th { min-width: 0; padding: 0 2px; border: 0; }
+  .matrix-cell-btn { min-height: 54px; padding: 4px 0; border-radius: 9px; font-size: clamp(.71rem,3.2vw,.88rem); }
+  .matrix-cell-btn .day-label { display: block; color: var(--muted); font-size: .69rem; margin-bottom: 6px; }
+  .matrix-cell-btn .unit { display: none; }
+  .empty-state { background: var(--bg-soft); border-radius: 12px; font-size: .9rem; }
+}

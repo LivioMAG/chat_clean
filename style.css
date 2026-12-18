@@ -123,6 +123,7 @@ code {
 }
 
 .nav-menu-panel {
+  overflow-y: auto;
   position: absolute;
   top: 14px;
   bottom: 14px;
@@ -159,6 +160,7 @@ code {
 }
 
 .nav-menu-item {
+  text-decoration: none;
   min-height: 46px;
   width: 100%;
   padding: 0 12px;

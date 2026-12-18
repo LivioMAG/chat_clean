@@ -172,8 +172,7 @@ const HOLIDAY_APPROVAL_STATUS = {
   pending: 1,
   approved: 2
 };
-const ROLE_OPTIONS = ['Lehrling', 'Elektrikinstallateur', 'Bauleiter', 'Projektleiter'];
-const DEFAULT_ROLE_LABEL = ROLE_OPTIONS[0];
+const DEFAULT_ROLE_LABEL = 'Lehrling';
 
 function icon(name, className = 'btn-icon') {
   return `<span class="${className}" data-lucide="${name}" aria-hidden="true"></span>`;
@@ -1732,7 +1731,6 @@ function areProfileFieldsEqual(left, right) {
     (left?.first_name || '') === (right?.first_name || '') &&
     (left?.last_name || '') === (right?.last_name || '') &&
     (left?.full_name || '') === (right?.full_name || '') &&
-    (left?.role_label || '') === (right?.role_label || '') &&
     (left?.tel || '') === (right?.tel || '') &&
     JSON.stringify(normalizeSavedCommissions(left?.saved_commissions)) === JSON.stringify(normalizeSavedCommissions(right?.saved_commissions))
   );
@@ -1743,7 +1741,7 @@ function normalizeProfile(profile) {
   const nameParts = splitFullName(profile.full_name || '');
   const firstName = profile.first_name || nameParts.firstName || '';
   const lastName = profile.last_name || nameParts.lastName || '';
-  const roleLabel = ROLE_OPTIONS.includes(profile.role_label) ? profile.role_label : DEFAULT_ROLE_LABEL;
+  const roleLabel = profile.role_label || DEFAULT_ROLE_LABEL;
 
   return {
     ...profile,
@@ -1970,7 +1968,6 @@ async function ensureProfile(user, explicitFullName) {
           existingProfile.full_name ||
           [existingProfile.first_name, existingProfile.last_name].filter(Boolean).join(' ').trim() ||
           fallbackName,
-        role_label: ROLE_OPTIONS.includes(existingProfile.role_label) ? existingProfile.role_label : DEFAULT_ROLE_LABEL,
         tel: existingProfile.tel || '',
         saved_commissions: normalizeSavedCommissions(existingProfile.saved_commissions)
       }
@@ -2215,7 +2212,6 @@ async function saveSettings(event) {
         first_name: firstName,
         last_name: lastName,
         full_name: `${firstName} ${lastName}`.trim(),
-        role_label: state.profile.role_label || DEFAULT_ROLE_LABEL,
         tel: phone,
         saved_commissions: getSavedCommissions()
       };
@@ -3467,6 +3463,9 @@ function render() {
   document.getElementById('temporaryEntryCard').classList.toggle('hidden', isAuthenticated);
   document.getElementById('temporaryIdentityBanner').classList.toggle('hidden', !state.temporarySession);
   if (state.temporarySession) document.getElementById('temporaryIdentityLabel').textContent = `${state.profile.first_name} ${state.profile.last_name} – ${formatDate(parseLocalDate(state.profile.birth_date))}`;
+  const showService = isAuthenticated && !state.temporarySession &&
+    state.profile?.id === state.session.user.id && state.profile.role_label === 'Service';
+  document.getElementById('serviceMatrixLink').classList.toggle('hidden', !showService);
   elements.navMenuItems?.forEach(item => item.classList.toggle('hidden', Boolean(state.temporarySession) && !['timesheet', 'dashboard'].includes(item.dataset.navView)));
   [...elements.reportTypeInput.options].forEach(option => { if (option.value) { option.hidden = Boolean(state.temporarySession); option.disabled = Boolean(state.temporarySession); } });
 
